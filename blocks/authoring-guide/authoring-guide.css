@@ -1,0 +1,32 @@
+.authoring-guide {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.authoring-guide-toc {
+  position: sticky;
+  top: 20px;
+  padding: 24px;
+  background: #f7f7f7;
+  border-radius: 8px;
+  margin-bottom: 40px;
+}
+
+.authoring-guide-toc ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.authoring-guide-toc li {
+  margin-bottom: 8px;
+}
+
+.authoring-guide-section {
+  margin-bottom: 64px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid #ddd;
+}
+
+.authoring-guide-section h2 {
+  margin-bottom: 16px;
+}
