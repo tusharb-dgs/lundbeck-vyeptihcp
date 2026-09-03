@@ -53,19 +53,46 @@ export default async function decorate(block) {
       button.type = 'button';
       button.textContent = item.name;
 
+      // button.addEventListener('click', () => {
+      //   heading.textContent = item.name;
+
+      //   iframe.src = `/${item.path.split('/').slice(5).join('/')}`;
+      //   iframe.title = item.name;
+      //   iframe.style.display = 'block';
+
+      //   toc.querySelectorAll('button').forEach((btn) => {
+      //     btn.classList.remove('active');
+      //   });
+
+      //   button.classList.add('active');
+      // });
       button.addEventListener('click', () => {
-        heading.textContent = item.name;
+  heading.textContent = item.name;
 
-        iframe.src = `/${item.path.split('/').slice(5).join('/')}`;
-        iframe.title = item.name;
-        iframe.style.display = 'block';
+  iframe.onload = () => {
+    try {
+      const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
 
-        toc.querySelectorAll('button').forEach((btn) => {
-          btn.classList.remove('active');
-        });
+      const header = iframeDoc.querySelector('header');
+      if (header) {
+        header.remove();
+      }
+    } catch (e) {
+      console.warn('Unable to modify iframe content', e);
+    }
+  };
 
-        button.classList.add('active');
-      });
+  iframe.src = `/${item.path.split('/').slice(5).join('/')}`;
+  iframe.title = item.name;
+  iframe.style.display = 'block';
+
+  toc.querySelectorAll('button').forEach((btn) => {
+    btn.classList.remove('active');
+  });
+
+  button.classList.add('active');
+});
+
 
       li.appendChild(button);
       list.appendChild(li);
