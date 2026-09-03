@@ -1,3 +1,8 @@
+function extractUrl(htmlString) {
+  const doc = new DOMParser().parseFromString(htmlString, 'text/html');
+  return doc.querySelector('a')?.href;
+}
+
 async function getBlocks() {
   const response = await fetch('https://main--lundbeck-vyeptihcp--tusharb-dgs.aem.page/docs/library/blocks.json');
 
@@ -10,7 +15,18 @@ async function getBlocks() {
   return json.data || [];
 }
 
+async function getBlockDocumentation(url) {
+  const response = await fetch(`${url}`);
+
+  if (!response.ok) {
+    return '';
+  }
+
+  return response.text();
+}
+
 export default async function decorate(block) {
+  
   block.innerHTML = '<p>Loading authoring guide...</p>';
 
   try {
@@ -29,40 +45,62 @@ export default async function decorate(block) {
 
     const list = toc.querySelector('ul');
 
-    blocksData.forEach((item) => {
-      if (!item.path) return;
+    for (const item of blocksData) {
+      console.log('Processing block:', item.name, item.path);
+      const url = item.path;
+
+      if (!url) continue;
 
       const slug = item.name
         .toLowerCase()
         .replace(/\s+/g, '-');
 
       const li = document.createElement('li');
-      li.innerHTML = `<a href="#${em.name}</a>`;
+
+      li.innerHTML = `
+        #${slug}
+          ${item.name}
+        </a>
+      `;
+
       list.appendChild(li);
 
+      const html = await getBlockDocumentation(url);
+
       const section = document.createElement('section');
+
       section.id = slug;
       section.className = 'authoring-guide-section';
 
-      const iframe = document.createElement('iframe');
-      iframe.src = item.path;
-      iframe.title = item.name;
-      iframe.loading = 'lazy';
-      iframe.width = '100%';
-      iframe.height = '800';
-      iframe.style.border = '1px solid #ddd';
-      iframe.style.borderRadius = '8px';
+      section.innerHTML = `
+        <h2>${item.name}</h2>
+        <iframe
 
-      section.innerHTML = `<h2>${item.name}</h2>`;
-      section.appendChild(iframe);
+          src="/${item.path.split('/').slice(5).join('/')}"
+
+          title="${item.name}"
+
+          loading="lazy"
+
+          width="100%"
+
+          height="800"
+
+          style="border:1px solid #ddd;border-radius:8px;">
+
+        </iframe>
+      `;
 
       content.appendChild(section);
-    });
+    }
 
     block.innerHTML = '';
     block.append(toc, content);
   } catch (error) {
     console.error(error);
-    block.innerHTML = '<p>Unable to load documentation.</p>';
+
+    block.innerHTML = `
+      <p>Unable to load documentation.</p>
+    `;
   }
 }
