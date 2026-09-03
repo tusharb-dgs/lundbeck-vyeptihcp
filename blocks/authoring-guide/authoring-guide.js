@@ -57,7 +57,7 @@ export default async function decorate(block) {
 
       const li = document.createElement('li');
 
-      li.innerHTML = `
+      li.innerHTML = ` 
         #${slug}
           ${item.name}
         </a>
