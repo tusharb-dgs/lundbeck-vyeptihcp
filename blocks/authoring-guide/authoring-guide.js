@@ -12,6 +12,11 @@ async function getBlocks() {
 }
 
 export default async function decorate(block) {
+  const pageheader = document.querySelector('header');
+  if (pageheader) {
+    pageheader.remove();
+  }
+
   block.innerHTML = '<p>Loading authoring guide...</p>';
 
   try {
