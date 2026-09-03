@@ -53,3 +53,23 @@
 .authoring-guide-section h2 {
   margin-bottom: 16px;
 }
+
+.authoring-guide button {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #0066cc;        /* Or use 'currentColor' to inherit text color */
+  text-decoration: underline;
+  font: inherit;         /* Inherits the font-family, size, and weight from parent */
+  cursor: pointer;       /* Ensures the hand icon appears on hover */
+  display: inline;       /* Behaves like inline text */
+  -webkit-appearance: none; /* Removes platform-specific styling */
+  -moz-appearance: none;
+  font-weight: bolder;       /* Ensures consistent font weight */
+}
+
+/* Optional: Define a hover state */
+.authoring-guide button:hover {
+  color: #004499;
+  text-decoration: none; /* Removes underline on hover, similar to some link styles */
+}
