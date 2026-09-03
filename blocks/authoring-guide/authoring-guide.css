@@ -1,4 +1,27 @@
 .authoring-guide {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+}
+
+.authoring-guide-toc {
+  position: sticky;
+  top: 20px;
+  height: fit-content;
+}
+
+.authoring-guide-content {
+  min-width: 0;
+}
+
+.authoring-guide-content iframe {
+  width: 100%;
+  height: 800px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.authoring-guide {
   max-width: 1200px;
   margin: 0 auto;
 }
